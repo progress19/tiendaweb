@@ -1,0 +1,602 @@
+/* ==========================================================================
+   CARRITO APP STYLES
+   ========================================================================== */
+
+/* Imports de fuentes */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&display=swap');
+
+/* ==========================================================================
+   TRANSITIONS Y ANIMACIONES BASE
+   ========================================================================== */
+
+/* Transitions mejoradas */
+.fade-enter-active, .fade-leave-active { 
+  transition: opacity 0.4s ease-in-out; 
+}
+.fade-enter-from, .fade-leave-to { 
+  opacity: 0; 
+}
+
+/* Animaciones de entrada para las actividades */
+.activity-panel {
+  animation: slideInUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   OPTIMIZACIONES DE RENDIMIENTO
+   ========================================================================== */
+
+/* Optimizaciones de rendimiento y animaciones suaves */
+.activity-panel {
+  will-change: transform, box-shadow;
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform-origin: center center;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.activity-panel:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12), 0 15px 25px rgba(0, 0, 0, 0.08);
+}
+
+.activity-panel .group-hover\:scale-105 {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   SCROLLBAR PERSONALIZADO
+   ========================================================================== */
+
+/* Scroll suave personalizado */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 171, 57, 0.6);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 171, 57, 0.8);
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA
+   ========================================================================== */
+
+/* Mejoras de tipografía */
+body, .poppins { 
+  font-family: 'Poppins', Arial, Helvetica, sans-serif !important; 
+}
+
+/* Text clamp para descripciones */
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   BOTONES Y INTERACCIONES
+   ========================================================================== */
+
+/* Transiciones suaves para botones */
+button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects mejorados y suaves */
+.group:hover .group-hover\:scale-110 {
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   EFECTOS DE SHIMMER Y PULSO
+   ========================================================================== */
+
+/* Efecto shimmer para botones */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Efecto glow para botones */
+.btn-glow {
+  box-shadow: 0 0 20px rgba(255, 126, 41, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 30px rgba(255, 126, 41, 0.5);
+}
+
+/* Botón de aventura */
+.btn-adventure {
+  background: linear-gradient(135deg, #ff7e29 0%, #ff6b1a 100%);
+  box-shadow: 0 8px 20px rgba(255, 126, 41, 0.4);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-adventure:hover {
+  background: linear-gradient(135deg, #ff6b1a 0%, #ff5a0d 100%);
+  box-shadow: 0 12px 30px rgba(255, 126, 41, 0.6);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   CARRITO FLOTANTE
+   ========================================================================== */
+
+/* Carrito flotante */
+.cart-float {
+  background: linear-gradient(135deg, #ff7e29 0%, #ff6b1a 100%);
+  box-shadow: 0 8px 20px rgba(255, 126, 41, 0.4);
+  animation: cartFloat 3s ease-in-out infinite;
+}
+
+@keyframes cartFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Botón de carrito */
+.cart-btn {
+  background: linear-gradient(135deg, #ff7e29 0%, #ff6b1a 100%);
+  box-shadow: 0 8px 20px rgba(255, 126, 41, 0.4);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.cart-btn:hover {
+  background: linear-gradient(135deg, #ff6b1a 0%, #ff5a0d 100%);
+  box-shadow: 0 12px 30px rgba(255, 126, 41, 0.6);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   ANIMACIONES DE PRECIO
+   ========================================================================== */
+
+/* Animaciones de precio */
+.price-pulse {
+  animation: pricePulse 0.6s ease-in-out;
+}
+
+@keyframes pricePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.total-pulse {
+  animation: totalPulse 0.8s ease-in-out;
+}
+
+@keyframes totalPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ==========================================================================
+   LOGO Y ENTRADA
+   ========================================================================== */
+
+/* Logo entrance animation */
+.logo-entrance {
+  animation: logoSlideIn 1s ease-out;
+}
+
+@keyframes logoSlideIn {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   INFORMACIÓN Y MODALES
+   ========================================================================== */
+
+/* Botón info flotante */
+.info-btn {
+  animation: infoFloat 4s ease-in-out infinite;
+}
+
+@keyframes infoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Info modal animation */
+.info-modal {
+  animation: infoModalSlideIn 0.4s ease-out;
+}
+
+@keyframes infoModalSlideIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+/* Optimizaciones para móviles */
+@media (max-width: 768px) {
+  .activity-panel {
+    animation-duration: 0.4s;
+  }
+  
+  .activity-panel:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+  
+  .btn-shimmer::before {
+    animation-duration: 1.5s;
+  }
+}
+
+/* ==========================================================================
+   UTILIDADES
+   ========================================================================== */
+
+/* Utilidades de overlay */
+.overlay-gradient {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+/* Utilidades de sombra */
+.shadow-adventure {
+  box-shadow: 0 10px 25px rgba(255, 126, 41, 0.2);
+}
+
+.shadow-adventure-hover {
+  box-shadow: 0 15px 35px rgba(255, 126, 41, 0.3);
+}
+
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS DEL COMPONENTE
+   ========================================================================== */
+
+/* Loading spinner mejorado */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gradientes animados para títulos */
+.title-spectacular {
+  background: linear-gradient(45deg, #ffab39, #ff7e29, #3a668b, #ffab39);
+  background-size: 400% 400%;
+  animation: gradientShift 3s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Efectos de entrada para controles */
+.controls-entrance {
+  animation: fadeInSlideUp 1s ease-out 0.5s both;
+}
+
+@keyframes fadeInSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating effect para controles */
+.floating-controls {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Shimmer animation elegante para skeleton de imágenes */
+@keyframes shimmer-sweep {
+  0% { 
+    transform: translateX(-100%);
+  }
+  100% { 
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 2.5s infinite ease-in-out;
+}
+
+/* Adventure price styling */
+.adventure-price {
+  font-family: 'Fredoka One', 'Poppins', cursive !important;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-shadow: 2px 2px 4px rgba(255, 126, 41, 0.3);
+  position: relative;
+}
+
+.adventure-price::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #b8460e, #d97706, #c2410c, #b8460e);
+  background-size: 400% 400%;
+  animation: adventureGlow 3s ease infinite;
+  border-radius: 8px;
+  z-index: -1;
+  opacity: 0.2;
+  filter: blur(8px);
+}
+
+@keyframes adventureGlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Ripple effect styles */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Animaciones específicas del componente */
+.notification-slide {
+  animation: slideInFromBottom 0.4s ease-out;
+}
+
+@keyframes slideInFromBottom {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.notification-fade-out {
+  animation: fadeOutSlideDown 0.3s ease-in forwards;
+}
+
+@keyframes fadeOutSlideDown {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.cart-panel {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.cart-item {
+  transition: all 0.2s ease;
+}
+
+.cart-item:hover {
+  transform: translateY(-1px);
+}
+
+.checkout-panel {
+  animation: checkoutSlideIn 0.4s ease-out;
+}
+
+@keyframes checkoutSlideIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Animaciones de precio específicas */
+.price-increase {
+  animation: priceIncrease 0.6s ease-out;
+}
+
+.price-decrease {
+  animation: priceDecrease 0.6s ease-out;
+}
+
+.price-new {
+  animation: priceNew 0.6s ease-out;
+}
+
+.price-change {
+  animation: priceChange 0.4s ease-out;
+}
+
+@keyframes priceIncrease {
+  0% { 
+    transform: scale(1); 
+    color: #ff7e29; 
+  }
+  50% { 
+    transform: scale(1.15); 
+    color: #22c55e; 
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+  }
+  100% { 
+    transform: scale(1); 
+    color: #ff7e29; 
+  }
+}
+
+@keyframes priceDecrease {
+  0% { 
+    transform: scale(1); 
+    color: #ff7e29; 
+  }
+  50% { 
+    transform: scale(0.9); 
+    color: #ef4444; 
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
+  100% { 
+    transform: scale(1); 
+    color: #ff7e29; 
+  }
+}
+
+@keyframes priceNew {
+  0% { 
+    transform: scale(0) rotate(-180deg); 
+    opacity: 0;
+    color: #8b5cf6;
+  }
+  50% { 
+    transform: scale(1.2) rotate(0deg); 
+    opacity: 1;
+    color: #8b5cf6;
+    text-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+  }
+  100% { 
+    transform: scale(1) rotate(0deg); 
+    opacity: 1;
+    color: #ff7e29; 
+  }
+}
+
+@keyframes priceChange {
+  0%, 100% { 
+    transform: scale(1); 
+  }
+  50% { 
+    transform: scale(1.05); 
+    text-shadow: 0 0 8px rgba(255, 126, 41, 0.6);
+  }
+}
+
+@keyframes totalPulse {
+  0% { 
+    transform: scale(1); 
+    text-shadow: 0 0 0px rgba(255, 126, 41, 0);
+  }
+  50% { 
+    transform: scale(1.08); 
+    text-shadow: 0 0 20px rgba(255, 126, 41, 0.8);
+    filter: brightness(1.2);
+  }
+  100% { 
+    transform: scale(1); 
+    text-shadow: 0 0 0px rgba(255, 126, 41, 0);
+  }
+}
